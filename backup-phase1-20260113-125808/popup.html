@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>TextCraft Pro</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-magic"></i> TextCraft Pro</h1>
+            <p class="subtitle">AI Writing Assistant</p>
+        </div>
+        
+        <div class="status-card">
+            <div class="status-header">
+                <i class="fas fa-keyboard"></i>
+                <h3>Current Text Field</h3>
+            </div>
+            <div class="status-content">
+                <p id="field-status">No active text field detected</p>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Words:</span>
+                        <span class="stat-value" id="word-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Chars:</span>
+                        <span class="stat-value" id="char-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3><i class="fas fa-robot"></i> AI Tools</h3>
+            <div class="button-grid">
+                <button class="btn ai-btn" id="improve-tone">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Improve Tone</span>
+                </button>
+                <button class="btn ai-btn" id="summarize">
+                    <i class="fas fa-compress"></i>
+                    <span>Summarize</span>
+                </button>
+                <button class="btn ai-btn" id="expand">
+                    <i class="fas fa-expand"></i>
+                    <span>Expand Text</span>
+                </button>
+                <button class="btn ai-btn" id="simplify">
+                    <i class="fas fa-language"></i>
+                    <span>Simplify</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+            <div class="button-grid">
+                <button class="btn action-btn" id="uppercase">
+                    <i class="fas fa-text-height"></i>
+                    <span>UPPERCASE</span>
+                </button>
+                <button class="btn action-btn" id="lowercase">
+                    <i class="fas fa-text-height"></i>
+                    <span>lowercase</span>
+                </button>
+                <button class="btn action-btn" id="titlecase">
+                    <i class="fas fa-heading"></i>
+                    <span>Title Case</span>
+                </button>
+                <button class="btn action-btn" id="remove-spaces">
+                    <i class="fas fa-broom"></i>
+                    <span>Clean Spaces</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3><i class="fas fa-cog"></i> Settings</h3>
+            <div class="setting-item">
+                <label for="hf-token">Hugging Face Token:</label>
+                <div class="input-group">
+                    <input type="password" id="hf-token" placeholder="Enter your API token">
+                    <button class="btn-icon" id="save-token">
+                        <i class="fas fa-save"></i>
+                    </button>
+                </div>
+                <p class="help-text">
+                    <a href="https://huggingface.co/settings/tokens" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Get your free token
+                    </a>
+                </p>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="auto-show-toolbar">
+                    Auto-show toolbar on focus
+                </label>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p class="version">v1.0.0 • Phase 1: AI + Quick Tools</p>
+            <button class="btn-link" id="refresh">
+                <i class="fas fa-sync-alt"></i> Refresh Field Detection
+            </button>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

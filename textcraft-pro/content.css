@@ -1,408 +1,468 @@
-/* TextCraft Pro - Floating Toolbar Styles - FIXED VERSION */
-.textcraft-toolbar {
-    position: fixed !important;
-    z-index: 2147483647 !important;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif !important;
-    max-width: 400px !important;
-    /* Ensure it's visible over everything */
-    pointer-events: auto !important;
-    /* Reset any inherited styles */
-    all: initial !important;
-    font: initial !important;
-}
+/* TextCraft Pro - Advanced Styling */
 
-.textcraft-toolbar * {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif !important;
-    box-sizing: border-box !important;
-    /* Reset all potentially problematic styles */
-    background: transparent !important;
-    color: inherit !important;
-    border: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-/* IMPORTANT: Force shadow root to use our styles */
-.textcraft-toolbar::shadow *,
-.textcraft-toolbar :host * {
-    all: revert !important;
-}
-
-.textcraft-container {
-    position: absolute !important;
-    background: white !important;
-    border-radius: 12px !important;
+/* Advanced Toolbar */
+#textcraft-advanced-toolbar {
+    position: fixed;
+    z-index: 2147483647;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
     box-shadow: 
-        0 20px 60px rgba(0, 0, 0, 0.3),
-        0 0 0 1px rgba(0, 0, 0, 0.1),
-        0 10px 30px rgba(79, 70, 229, 0.2) !important;
-    padding: 12px !important;
-    backdrop-filter: blur(10px) !important;
-    animation: toolbarFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    border: 2px solid rgba(255, 255, 255, 0.8) !important;
-    min-width: 300px !important;
-    /* Force background */
-    background: white !important;
-    /* Ensure it's not transparent */
-    opacity: 1 !important;
-    /* Override any inherited transparency */
-    background-color: white !important;
-    background-image: none !important;
+        0 20px 60px rgba(0,0,0,0.15),
+        0 1px 3px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.3);
+    min-width: 320px;
+    max-width: 500px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: none;
+    flex-direction: column;
+    user-select: none;
+    overflow: hidden;
 }
 
-/* Make sure background is solid even in Gmail */
-.textcraft-container,
-.textcraft-container * {
-    background-color: white !important;
-    background-image: none !important;
+/* Toolbar Header */
+.toolbar-header-advanced {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 16px 16px 0 0;
 }
 
-@keyframes toolbarFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px) scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+.toolbar-title-advanced {
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.textcraft-header {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    margin-bottom: 12px !important;
-    padding-bottom: 8px !important;
-    border-bottom: 2px solid #f0f0f0 !important;
-    background: white !important;
+.toolbar-actions-advanced {
+    display: flex;
+    gap: 8px;
 }
 
-.textcraft-title {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-    color: #4F46E5 !important;
-    margin: 0 !important;
-    background: white !important;
+.toolbar-btn-advanced {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
 }
 
-.textcraft-drag {
-    cursor: move !important;
-    padding: 4px 12px !important;
-    border-radius: 6px !important;
-    background: #f8fafc !important;
-    color: #64748b !important;
-    font-size: 12px !important;
-    user-select: none !important;
-    border: 1px solid #e2e8f0 !important;
+.toolbar-btn-advanced:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
 }
 
-.textcraft-close {
-    background: #f8fafc !important;
-    border: 1px solid #e2e8f0 !important;
-    color: #94a3b8 !important;
-    cursor: pointer !important;
-    padding: 4px 8px !important;
-    border-radius: 6px !important;
-    font-size: 16px !important;
-    line-height: 1 !important;
-    width: 28px !important;
-    height: 28px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+/* Toolbar Tabs */
+.toolbar-tabs {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+    padding: 0 20px;
 }
 
-.textcraft-close:hover {
-    color: #475569 !important;
-    background: #f1f5f9 !important;
-    border-color: #cbd5e1 !important;
+.tab-advanced {
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.textcraft-tabs {
-    display: flex !important;
-    gap: 4px !important;
-    margin-bottom: 12px !important;
-    border-bottom: 2px solid #f0f0f0 !important;
-    padding-bottom: 8px !important;
-    background: white !important;
+.tab-advanced:hover {
+    color: #4b5563;
 }
 
-.textcraft-tab {
-    padding: 6px 12px !important;
-    border: none !important;
-    background: #f8fafc !important;
-    color: #64748b !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    cursor: pointer !important;
-    border-radius: 6px !important;
-    transition: all 0.2s ease !important;
-    border: 1px solid #e2e8f0 !important;
+.tab-advanced.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
 }
 
-.textcraft-tab:hover {
-    color: #4F46E5 !important;
-    background: #f0f9ff !important;
-    border-color: #bae6fd !important;
+/* Tab Content */
+.tab-content-advanced {
+    padding: 20px;
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 400px;
+    overflow-y: auto;
 }
 
-.textcraft-tab.active {
-    color: #4F46E5 !important;
-    background: #e0e7ff !important;
-    font-weight: 600 !important;
-    border-color: #a5b4fc !important;
+.tab-content-advanced.active {
+    display: flex;
 }
 
-.textcraft-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 8px !important;
-    margin-bottom: 12px !important;
-    background: white !important;
+/* Section Headers */
+.toolbar-section-header {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.textcraft-btn {
-    padding: 8px 12px !important;
-    border: 1px solid transparent !important;
-    border-radius: 8px !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    cursor: pointer !important;
-    transition: all 0.2s ease !important;
-    text-align: center !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    min-height: 36px !important;
-    background: white !important;
+/* Button Grids */
+.button-grid-advanced {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
 }
 
-.textcraft-btn:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+.tool-btn-advanced {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid #e5e7eb;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+    font-size: 12px;
+    color: #374151;
+    min-height: 60px;
 }
 
-.textcraft-btn-primary {
-    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
-    color: white !important;
-    border: 1px solid #4F46E5 !important;
+.tool-btn-advanced:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: #667eea;
+    color: #667eea;
 }
 
-.textcraft-btn-primary:hover {
-    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%) !important;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
-    border-color: #4338ca !important;
+.tool-btn-advanced.ai-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
 }
 
-.textcraft-btn-secondary {
-    background: #f8fafc !important;
-    color: #334155 !important;
-    border: 1px solid #e2e8f0 !important;
+.tool-btn-advanced.ai-btn:hover {
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
-.textcraft-btn-secondary:hover {
-    background: #e2e8f0 !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
-    border-color: #cbd5e1 !important;
+.tool-btn-advanced.format-btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
 }
 
-.textcraft-btn-small {
-    padding: 6px 10px !important;
-    font-size: 12px !important;
-    min-height: 32px !important;
+.tool-btn-icon {
+    font-size: 18px;
+    margin-bottom: 4px;
 }
 
-.textcraft-stats {
-    background: #f8fafc !important;
-    border-radius: 8px !important;
-    padding: 10px !important;
-    margin-bottom: 12px !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 8px !important;
-    border: 1px solid #e2e8f0 !important;
+/* Stats Dashboard */
+.stats-dashboard {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
 }
 
-.stat-item {
-    text-align: center !important;
-    background: white !important;
-    padding: 8px !important;
-    border-radius: 6px !important;
-    border: 1px solid #e2e8f0 !important;
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
 }
 
-.stat-label {
-    font-size: 11px !important;
-    color: #64748b !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-    margin-bottom: 2px !important;
-    background: white !important;
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+    transition: transform 0.2s;
 }
 
-.stat-value {
-    font-size: 16px !important;
-    font-weight: 700 !important;
-    color: #334155 !important;
-    background: white !important;
+.stat-card:hover {
+    transform: translateY(-2px);
+    border-color: #667eea;
 }
 
-.textcraft-footer {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    padding-top: 8px !important;
-    border-top: 1px solid #f0f0f0 !important;
-    background: white !important;
+.stat-value-large {
+    font-size: 24px;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 4px;
 }
 
-.textcraft-loading {
-    display: none !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    padding: 8px !important;
-    background: #f0f9ff !important;
-    border-radius: 8px !important;
-    margin-bottom: 12px !important;
-    color: #0369a1 !important;
-    font-size: 13px !important;
-    border: 1px solid #bae6fd !important;
+.stat-label-small {
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.textcraft-loading.active {
-    display: flex !important;
+/* Readability Scores */
+.readability-scores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
 }
 
-.textcraft-notification {
-    position: fixed !important;
-    bottom: 20px !important;
-    right: 20px !important;
-    background: #10b981 !important;
-    color: white !important;
-    padding: 12px 16px !important;
-    border-radius: 8px !important;
-    font-size: 14px !important;
-    font-weight: 500 !important;
-    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3) !important;
-    z-index: 2147483647 !important;
-    animation: notificationSlideIn 0.3s ease !important;
-    max-width: 300px !important;
-    border: 1px solid #34d399 !important;
+.readability-score {
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
 }
 
-@keyframes notificationSlideIn {
-    from {
-        transform: translateX(100px);
-        opacity: 0;
-    }
-    to {
-        transform: translateX(0);
-        opacity: 1;
-    }
+.score-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #059669;
 }
 
-/* Tooltip */
-.textcraft-tooltip {
-    position: absolute !important;
-    background: #1e293b !important;
-    color: white !important;
-    padding: 6px 10px !important;
-    border-radius: 6px !important;
-    font-size: 12px !important;
-    white-space: nowrap !important;
-    z-index: 2147483647 !important;
-    pointer-events: none !important;
+.score-bad {
+    color: #dc2626;
+}
+
+.score-label {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* Input Groups */
+.input-group-advanced {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.input-group-advanced input,
+.input-group-advanced select {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    background: white;
+}
+
+.input-group-advanced input:focus,
+.input-group-advanced select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Special Tools */
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.emoji-btn {
+    padding: 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.2s;
+}
+
+.emoji-btn:hover {
+    background: #f3f4f6;
+    transform: scale(1.1);
+}
+
+/* Code Preview */
+.code-preview {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    overflow-x: auto;
+    margin-top: 10px;
+}
+
+/* Loading States */
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e5e7eb;
+    border-top: 2px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Badges */
+.feature-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #10b981;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Tooltips */
+[tooltip] {
+    position: relative;
+}
+
+[tooltip]::before {
+    content: attr(tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #374151;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
     opacity: 0;
-    transition: opacity 0.2s ease !important;
-    border: 1px solid #475569 !important;
+    visibility: hidden;
+    transition: opacity 0.2s;
+    z-index: 1000;
+    margin-bottom: 8px;
+    pointer-events: none;
 }
 
-.textcraft-tooltip.show {
-    opacity: 1 !important;
+[tooltip]::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #374151;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s;
+    margin-bottom: -2px;
 }
 
-/* Ensure ALL elements have backgrounds */
-.textcraft-container *:not(.textcraft-btn-primary):not(.textcraft-loading):not(.textcraft-notification) {
-    background-color: white !important;
+[tooltip]:hover::before,
+[tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
 }
 
-/* Force background for all toolbar children */
-.textcraft-toolbar > *,
-.textcraft-toolbar ::slotted(*) {
-    background-color: white !important;
-    background-image: none !important;
-}
-
-/* Make sure buttons have proper backgrounds */
-.textcraft-btn,
-.textcraft-tab,
-.textcraft-close,
-.textcraft-drag {
-    background-color: inherit !important;
-}
-
-/* Special case for primary buttons */
-.textcraft-btn-primary {
-    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
-}
-
-/* Special case for secondary buttons */
-.textcraft-btn-secondary {
-    background: #f8fafc !important;
-}
-
-/* Ensure text is visible */
-.textcraft-container,
-.textcraft-container * {
-    color: #334155 !important;
-}
-
-/* Ensure borders are visible */
-.textcraft-container,
-.textcraft-btn,
-.textcraft-tab,
-.textcraft-stats,
-.stat-item {
-    border: 1px solid #e2e8f0 !important;
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    #textcraft-advanced-toolbar {
+        background: rgba(30, 41, 59, 0.98);
+        border-color: rgba(255,255,255,0.1);
+    }
+    
+    .toolbar-tabs {
+        background: #1e293b;
+    }
+    
+    .tab-advanced {
+        color: #94a3b8;
+    }
+    
+    .tab-advanced:hover {
+        color: #cbd5e1;
+    }
+    
+    .tool-btn-advanced {
+        background: #334155;
+        border-color: #475569;
+        color: #cbd5e1;
+    }
+    
+    .stat-card {
+        background: #334155;
+        border-color: #475569;
+        color: #cbd5e1;
+    }
+    
+    .readability-score {
+        background: #334155;
+        border-color: #475569;
+    }
 }
 
 /* Responsive */
-@media (max-width: 768px) {
-    .textcraft-container {
-        min-width: 280px !important;
+@media (max-width: 400px) {
+    #textcraft-advanced-toolbar {
+        min-width: 280px;
+        max-width: 90vw;
     }
     
-    .textcraft-grid {
-        grid-template-columns: 1fr !important;
+    .button-grid-advanced {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Gmail-specific fixes */
-.gmail-compose .textcraft-container,
-.gm-compose .textcraft-container,
-[role="dialog"] .textcraft-container {
-    background: white !important;
-    border: 2px solid #4F46E5 !important;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+/* Animation for new features */
+@keyframes featurePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
 }
 
-/* Add backdrop for better visibility in Gmail */
-.textcraft-toolbar::before {
-    content: '' !important;
-    position: absolute !important;
-    top: -10px !important;
-    left: -10px !important;
-    right: -10px !important;
-    bottom: -10px !important;
-    background: rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(5px) !important;
-    z-index: -1 !important;
-    border-radius: 16px !important;
-    pointer-events: none !important;
+.new-feature {
+    animation: featurePulse 2s ease-in-out 3;
+}
+
+/* Scrollbar Styling */
+.tab-content-advanced::-webkit-scrollbar {
+    width: 8px;
+}
+
+.tab-content-advanced::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.tab-content-advanced::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.tab-content-advanced::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }

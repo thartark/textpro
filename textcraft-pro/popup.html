@@ -2,80 +2,212 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>TextCraft Pro</title>
+    <title>TextCraft Pro v2.0</title>
     <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .new-feature-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>🎯 TextCraft Pro</h1>
-            <p class="subtitle">AI Writing Assistant</p>
-        </header>
+        <div class="header">
+            <h1><i class="fas fa-magic"></i> TextCraft Pro <span class="new-feature-badge">v2.0</span></h1>
+            <p class="subtitle">40+ AI Writing Tools</p>
+        </div>
         
-        <div class="status-box">
-            <div class="status-item">
-                <span class="status-label">Active Field:</span>
-                <span id="field-status" class="status-value">No text field detected</span>
+        <div class="status-card">
+            <div class="status-header">
+                <i class="fas fa-keyboard"></i>
+                <h3>Current Text Field</h3>
             </div>
-            <div class="status-item">
-                <span class="status-label">Characters:</span>
-                <span id="char-count" class="status-value">0</span>
-            </div>
-            <div class="status-item">
-                <span class="status-label">Words:</span>
-                <span id="word-count" class="status-value">0</span>
+            <div class="status-content">
+                <p id="field-status">No active text field detected</p>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Words:</span>
+                        <span class="stat-value" id="word-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Chars:</span>
+                        <span class="stat-value" id="char-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Sentences:</span>
+                        <span class="stat-value" id="sentence-count">0</span>
+                    </div>
+                </div>
             </div>
         </div>
         
-        <section class="quick-actions">
-            <h2>⚡ Quick Actions</h2>
+        <div class="quick-actions">
+            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
             <div class="button-grid">
-                <button class="action-btn" data-action="uppercase">UPPERCASE</button>
-                <button class="action-btn" data-action="lowercase">lowercase</button>
-                <button class="action-btn" data-action="titlecase">Title Case</button>
-                <button class="action-btn" data-action="sentencecase">Sentence case</button>
-                <button class="action-btn" data-action="spongebob">sPoNgEbOb</button>
-                <button class="action-btn" data-action="invert">iNVERT cASE</button>
-                <button class="action-btn" data-action="reverse">Reverse Text</button>
-                <button class="action-btn" data-action="trim">Trim Spaces</button>
+                <button class="btn action-btn" id="toggle-toolbar">
+                    <i class="fas fa-eye"></i>
+                    <span>Toggle Toolbar</span>
+                </button>
+                <button class="btn action-btn" id="analyze-text">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analyze Text</span>
+                </button>
+                <button class="btn action-btn" id="format-json">
+                    <i class="fas fa-code"></i>
+                    <span>Format JSON</span>
+                </button>
+                <button class="btn action-btn" id="insert-emoji">
+                    <i class="fas fa-smile"></i>
+                    <span>Insert Emoji</span>
+                </button>
             </div>
-        </section>
+        </div>
         
-        <section class="ai-tools">
-            <h2>🤖 AI Tools</h2>
-            <div class="button-grid">
-                <button class="ai-btn" data-action="formal">🎩 Formal Tone</button>
-                <button class="ai-btn" data-action="casual">👕 Casual Tone</button>
-                <button class="ai-btn" data-action="professional">💼 Professional</button>
-                <button class="ai-btn" data-action="friendly">😊 Friendly</button>
-                <button class="ai-btn" data-action="simplify">🔤 Simplify</button>
-                <button class="ai-btn" data-action="expand">📈 Expand Text</button>
-                <button class="ai-btn" data-action="summarize">📝 Summarize</button>
-                <button class="ai-btn" data-action="grammar">✓ Fix Grammar</button>
+        <div class="new-features">
+            <h3><i class="fas fa-star"></i> New in v2.0</h3>
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Advanced Text Analytics</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-code"></i>
+                    <span>Code Formatting</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-lock"></i>
+                    <span>Password Generator</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-smile"></i>
+                    <span>Emoji Picker</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-search"></i>
+                    <span>Find & Replace</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-sort-alpha-down"></i>
+                    <span>Text Sorting</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-random"></i>
+                    <span>Case Transformations</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-cogs"></i>
+                    <span>Developer Tools</span>
+                </div>
             </div>
-        </section>
+        </div>
         
-        <section class="settings">
-            <h2>⚙️ Settings</h2>
-            <div class="setting-item">
-                <label for="hf-token">Hugging Face Token:</label>
-                <input type="password" id="hf-token" placeholder="Enter your HF token">
-                <button id="save-token" class="save-btn">Save</button>
+        <div class="settings-section">
+            <h3><i class="fas fa-cog"></i> Settings</h3>
+            
+            <div class="settings-tabs">
+                <button class="tab-btn active" data-tab="general">General</button>
+                <button class="tab-btn" data-tab="ai">AI Settings</button>
+                <button class="tab-btn" data-tab="toolbar">Toolbar</button>
             </div>
-            <p class="help-text">
-                Get token from: 
-                <a href="https://huggingface.co/settings/tokens" target="_blank">
-                    https://huggingface.co/settings/tokens
-                </a>
-            </p>
-            <div id="token-status" class="status"></div>
-        </section>
+            
+            <div class="tab-content active" id="general-tab">
+                <div class="setting-item">
+                    <label for="default-tab">Default Tab:</label>
+                    <select id="default-tab">
+                        <option value="ai">AI Tools</option>
+                        <option value="format">Format</option>
+                        <option value="analyze">Analyze</option>
+                        <option value="tools">Tools</option>
+                        <option value="emoji">Emoji</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="auto-show-toolbar" checked>
+                        Auto-show toolbar on focus
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="auto-hide-toolbar">
+                        Auto-hide toolbar when typing
+                    </label>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="ai-tab">
+                <div class="setting-item">
+                    <label for="hf-token">Hugging Face Token:</label>
+                    <div class="input-group">
+                        <input type="password" id="hf-token" placeholder="hf_xxxxxxxxxxxxxxxx">
+                        <button class="btn-icon" id="save-token" title="Save Token">
+                            <i class="fas fa-save"></i>
+                        </button>
+                        <button class="btn-icon" id="test-token" title="Test Token">
+                            <i class="fas fa-vial"></i>
+                        </button>
+                    </div>
+                    <p class="help-text">
+                        <a href="https://huggingface.co/settings/tokens" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Get your free token
+                        </a>
+                    </p>
+                </div>
+                <div class="setting-item">
+                    <label for="ai-model">Default AI Model:</label>
+                    <select id="ai-model">
+                        <option value="facebook/bart-large-cnn">BART (Summarization)</option>
+                        <option value="t5-base">T5 (General Purpose)</option>
+                        <option value="gpt2">GPT-2 (Creative Writing)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="toolbar-tab">
+                <div class="setting-item">
+                    <label for="toolbar-theme">Toolbar Theme:</label>
+                    <select id="toolbar-theme">
+                        <option value="auto">Auto (System)</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="show-stats" checked>
+                        Show live statistics
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="show-tooltips" checked>
+                        Show tooltips
+                    </label>
+                </div>
+            </div>
+        </div>
         
-        <footer>
-            <button id="toggle-toolbar" class="footer-btn">🎨 Show/Hide Toolbar</button>
-            <button id="open-settings" class="footer-btn">⚙️ Settings</button>
-        </footer>
+        <div class="footer">
+            <p class="version">v2.0.0 • 40+ Features Active</p>
+            <button class="btn-link" id="open-toolbar">
+                <i class="fas fa-external-link-alt"></i> Open Advanced Toolbar
+            </button>
+        </div>
     </div>
+    
     <script src="popup.js"></script>
 </body>
 </html>

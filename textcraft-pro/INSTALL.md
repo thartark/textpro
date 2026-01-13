@@ -1,6 +1,6 @@
 # TextCraft Pro - Installation Guide
 
-## 🚀 Quick Start
+## Quick Start
 
 1. **Load the extension in Chrome:**
    - Open Chrome and go to `chrome://extensions/`
@@ -8,121 +8,107 @@
    - Click "Load unpacked"
    - Select the `textcraft-pro` folder
 
-2. **Get Hugging Face Token (Required for AI Features):**
-   - Go to https://huggingface.co/settings/tokens
-   - Sign up/login to Hugging Face
-   - Click "New token"
-   - Give it a name (e.g., "TextCraft Pro")
-   - Select "Read" role
-   - Copy the token
+2. **Get your free AI token:**
    - Click the TextCraft Pro extension icon
-   - Paste token in Settings and click Save
+   - Click the link to get a free Hugging Face token
+   - Create account if needed
+   - Generate a token with "read" access
+   - Copy and paste into the extension settings
 
-3. **Start Using:**
-   - Click any text field (Gmail, Twitter, Docs, etc.)
-   - Toolbar appears automatically
-   - Use AI tools or quick text transformations
-   - Drag toolbar to reposition
+3. **Start using it:**
+   - Go to Gmail, Twitter, Google Docs, etc.
+   - Click any text field
+   - The AI toolbar appears!
+   - Use AI tools or quick transformations
 
-## 🌟 Phase 1 Features Included
+## Features Available in Phase 1
 
-### 🤖 AI-Powered Tools (8 features):
-- **🎩 Formal Tone** - Professional, business language
-- **👕 Casual Tone** - Friendly, conversational
-- **💼 Professional** - Enhanced business communication
-- **😊 Friendly** - Warm, approachable tone
-- **🔤 Simplify** - "Explain like I'm 5" mode
-- **📈 Expand** - Add detail and elaboration
-- **📝 Summarize** - Concise summaries
-- **✓ Grammar** - Fix grammar and spelling
+### 🚀 AI-Powered Tools
+- Improve tone (professional, casual, etc.)
+- Summarize long text
+- Expand text with more detail
+- Simplify complex text
 
-### ⚡ Quick Actions (8 features):
-- **UPPERCASE** - Convert to uppercase
-- **lowercase** - Convert to lowercase
-- **Title Case** - Capitalize Each Word
-- **Sentence case** - Proper sentence capitalization
-- **sPoNgEbOb** - Alternating case (mocking style)
-- **iNVERT cASE** - Swap uppercase/lowercase
-- **↩ Reverse** - Reverse character order
-- **✂ Trim** - Remove extra whitespace
+### ⚡ Quick Actions
+- UPPERCASE / lowercase / Title Case
+- Clean extra whitespace
+- Keyboard shortcuts (Alt+Shift+U/L/T/S)
 
-### 🎨 Formatting Tools:
-- **📝 Markdown** - Basic markdown formatting
-- **𝐁 Bold** - **Bold text**
-- **𝐼 Italic** - *Italic text*
-- **U̲ Underline** - <u>Underlined text</u>
-- **{} Code** - Code blocks with syntax
-- **❝ Quote** - Blockquote formatting
-- **• List** - Convert to bulleted list
-- **🗑 Clear** - Clear text field
+### 📊 Basic Stats
+- Real-time word count
+- Character count
+- Field detection status
 
-## 🛠️ How to Use
+## Keyboard Shortcuts
 
-### On Any Website:
-1. Click any text field, textarea, or contenteditable area
-2. The TextCraft Pro toolbar appears nearby
-3. Click any tool to transform your text
-4. Drag the toolbar ≡ handle to reposition
-5. Click × to hide the toolbar
+- **Alt + Shift + U**: Convert to UPPERCASE
+- **Alt + Shift + L**: Convert to lowercase
+- **Alt + Shift + T**: Convert to Title Case
+- **Alt + Shift + S**: Clean extra spaces
+- **Esc**: Hide toolbar
 
-### Keyboard Shortcuts:
-- **Escape** - Hide toolbar
-- **Click outside** - Auto-hide toolbar
-- **Focus text field** - Auto-show toolbar
+## Supported Websites
 
-### Popup Features:
-- Click extension icon for quick access
-- View text field statistics
-- Access all tools in compact view
-- Manage Hugging Face token
+✅ Gmail (compose, reply)
+✅ Twitter/X (tweets, replies)
+✅ Google Docs
+✅ LinkedIn (posts, comments)
+✅ Facebook (status, comments)
+✅ Reddit (posts, comments)
+✅ Slack (messages)
+✅ Discord (messages)
+✅ Any website with text fields!
 
-## 🔧 Settings & Configuration
+## Troubleshooting
 
-### Hugging Face Token:
-Required for AI features. Get yours at:
-https://huggingface.co/settings/tokens
+### Toolbar doesn't appear?
+- Make sure "Auto-show toolbar" is enabled in settings
+- Try clicking the text field again
+- Check if the website uses iframes (may need page refresh)
 
-### Auto-saved Settings:
-- Toolbar position (saved when dragged)
-- Hugging Face token (encrypted storage)
-- All preferences sync across Chrome instances
+### AI tools not working?
+- Verify your Hugging Face token is saved
+- Check token has proper permissions
+- Try refreshing the page
 
-## 🧪 Testing Checklist
+### Extension not loading?
+- Make sure you loaded the correct folder
+- Check Chrome console for errors (`Ctrl+Shift+J`)
+- Try removing and re-adding the extension
 
-Test on these sites:
-- ✅ **Gmail** - Compose window, reply fields
-- ✅ **Twitter/X** - Tweet box, replies
-- ✅ **Google Docs** - Document editor
-- ✅ **LinkedIn** - Post composer, comments
-- ✅ **Facebook** - Status updates, comments
-- ✅ **Reddit** - Post/comment boxes
-- ✅ **Slack/Discord** - Message inputs
-- ✅ **Any textarea** - All standard forms
+## Getting Help
 
-## 🚨 Troubleshooting
+1. Check the extension popup for status
+2. Use browser console for debugging
+3. Make sure all files are present:
+   - manifest.json
+   - content.js
+   - popup.html, popup.css, popup.js
+   - background.js
+   - icons/ folder with PNG files
 
-### Toolbar doesn't appear:
-1. Refresh the page
-2. Ensure extension is enabled in `chrome://extensions/`
-3. Check console for errors (F12 → Console)
-4. Try clicking different text fields
+## Next Phase Preview
 
-### AI features not working:
-1. Verify Hugging Face token is saved
-2. Check token at https://huggingface.co/settings/tokens
-3. Ensure token has "Read" permissions
-4. Try regenerating a new token
+Phase 2 will add:
+- Advanced analytics dashboard
+- Readability scores (Flesch-Kincaid, etc.)
+- Markdown live preview
+- Code syntax highlighting
+- 16+ new features
 
-### Toolbar looks wrong:
-1. The extension uses Shadow DOM to avoid conflicts
-2. Some website styles may still interfere
-3. Try dragging toolbar to different position
-4. Refresh the page
+## Development
 
-### Performance issues:
-1. AI calls may take 2-5 seconds
-2. Local features are instantaneous
-3. Toolbar positioning is optimized
-4. No impact on page load performance
+To modify the extension:
+1. Edit files in `textcraft-pro/` folder
+2. Go to `chrome://extensions/`
+3. Click refresh button on TextCraft Pro
+4. Test on a new page
 
-## 📁 File Structure
+## Privacy
+
+- All AI processing requires your own Hugging Face token
+- No data is sent to our servers
+- Settings stored locally in Chrome storage
+- Works offline for local transformations
+
+Enjoy TextCraft Pro! ✨

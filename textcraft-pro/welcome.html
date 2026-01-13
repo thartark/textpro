@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Welcome to TextCraft Pro!</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .step {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step h3 {
+            margin-top: 0;
+            color: #4c51bf;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            background: #5a67d8;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎉 Welcome to TextCraft Pro v2.0!</h1>
+    
+    <p>Your AI writing assistant with <strong>40+ tools</strong> for any text field.</p>
+    
+    <div class="step">
+        <h3>🚀 Quick Start</h3>
+        <p>1. Go to any website (Gmail, Twitter, Docs, etc.)</p>
+        <p>2. Click any text field</p>
+        <p>3. The TextCraft toolbar appears automatically!</p>
+    </div>
+    
+    <div class="step">
+        <h3>✨ Key Features</h3>
+        <div class="feature">🤖 <strong>AI Tools:</strong> Improve tone, summarize, expand, simplify</div>
+        <div class="feature">🎨 <strong>Formatting:</strong> 20+ text transformations</div>
+        <div class="feature">📊 <strong>Analytics:</strong> Live word count, readability scores</div>
+        <div class="feature">🔧 <strong>Developer Tools:</strong> JSON formatting, encoding, passwords</div>
+        <div class="feature">🎮 <strong>Keyboard Shortcuts:</strong> Alt+Shift+U/L/T/S for quick actions</div>
+    </div>
+    
+    <div class="step">
+        <h3>⚡ Pro Tips</h3>
+        <p>• Drag the toolbar anywhere on screen</p>
+        <p>• Use tabs to switch between tool categories</p>
+        <p>• Press <kbd>Esc</kbd> to hide the toolbar</p>
+        <p>• Get a free Hugging Face token for AI features</p>
+    </div>
+    
+    <button onclick="window.close()">Start Writing! ✨</button>
+    
+    <script>
+        // Save that user has seen welcome
+        chrome.storage.sync.set({ hasSeenWelcome: true });
+    </script>
+</body>
+</html>

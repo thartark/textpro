@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TextCraft Pro Button Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            font-size: 14px;
+            border: 2px solid #4F46E5;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .result {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #e2e8f0;
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .info { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <h1>TextCraft Pro Button Test Page</h1>
+    
+    <div class="result info">
+        <h3>Test Instructions:</h3>
+        <ol>
+            <li>Click in the textarea below</li>
+            <li>TextCraft Pro toolbar should appear</li>
+            <li>Click any button on the toolbar</li>
+            <li>Check results here</li>
+            <li>Also check browser Console (F12)</li>
+        </ol>
+    </div>
+    
+    <textarea id="test-textarea" placeholder="Type some text here to test...">Hello world! This is a test text for TextCraft Pro. Try using the uppercase, lowercase, or AI buttons.</textarea>
+    
+    <div class="result">
+        <h3>Test Results:</h3>
+        <div id="test-results">Waiting for interaction...</div>
+    </div>
+    
+    <div class="result info">
+        <h3>Debug Information:</h3>
+        <div id="debug-info">Loading...</div>
+    </div>
+    
+    <script>
+        // Listen for messages from content script
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'TEXTCRAFT_DEBUG') {
+                const debugDiv = document.getElementById('debug-info');
+                debugDiv.innerHTML = `
+                    <strong>Event:</strong> ${event.data.event}<br>
+                    <strong>Action:</strong> ${event.data.action || 'N/A'}<br>
+                    <strong>Success:</strong> ${event.data.success ? '✅' : '❌'}<br>
+                    <strong>Error:</strong> ${event.data.error || 'None'}<br>
+                    <strong>Text:</strong> ${event.data.text ? event.data.text.substring(0, 100) + '...' : 'N/A'}
+                `;
+                
+                const resultsDiv = document.getElementById('test-results');
+                if (event.data.success) {
+                    resultsDiv.innerHTML = `<span class="success">✅ Button "${event.data.action}" worked! Text was modified.</span>`;
+                } else {
+                    resultsDiv.innerHTML = `<span class="error">❌ Button "${event.data.action}" failed: ${event.data.error}</span>`;
+                }
+            }
+        });
+        
+        // Simulate button clicks for testing
+        window.testTextCraft = function(action) {
+            const textarea = document.getElementById('test-textarea');
+            const originalText = textarea.value;
+            
+            // Simulate different actions
+            switch(action) {
+                case 'uppercase':
+                    textarea.value = originalText.toUpperCase();
+                    break;
+                case 'lowercase':
+                    textarea.value = originalText.toLowerCase();
+                    break;
+                case 'reverse':
+                    textarea.value = originalText.split('').reverse().join('');
+                    break;
+                default:
+                    textarea.value = originalText + ' [Modified by: ' + action + ']';
+            }
+            
+            // Trigger input event
+            textarea.dispatchEvent(new Event('input', { bubbles: true }));
+            
+            document.getElementById('test-results').innerHTML = 
+                `<span class="success">✅ Test button "${action}" worked (simulated)</span>`;
+        };
+        
+        // Check if content script is loaded
+        setTimeout(() => {
+            const debugDiv = document.getElementById('debug-info');
+            debugDiv.innerHTML += '<br><strong>Content Script:</strong> ' + 
+                (window.TextCraftPro ? '✅ Loaded' : '❌ Not loaded');
+        }, 1000);
+    </script>
+    
+    <div class="result">
+        <h3>Manual Test Buttons:</h3>
+        <button onclick="testTextCraft('uppercase')">Test UPPERCASE</button>
+        <button onclick="testTextCraft('lowercase')">Test lowercase</button>
+        <button onclick="testTextCraft('reverse')">Test Reverse</button>
+        <button onclick="testTextCraft('ai-test')">Test AI Action</button>
+    </div>
+</body>
+</html>

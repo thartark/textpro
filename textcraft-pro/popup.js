@@ -1,142 +1,167 @@
 document.addEventListener('DOMContentLoaded', async function() {
-    // Load saved token
-    const result = await chrome.storage.sync.get(['hf_token']);
-    if (result.hf_token) {
-        document.getElementById('hf-token').value = result.hf_token;
-        showStatus('✓ Token loaded', 'success');
-    }
-    
-    // Update field stats
-    updateFieldStats();
-    
-    // Save token button
-    document.getElementById('save-token').addEventListener('click', saveToken);
-    
-    // Quick action buttons
-    document.querySelectorAll('.action-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const action = this.dataset.action;
-            executeTextAction(action);
-        });
-    });
-    
-    // AI action buttons
-    document.querySelectorAll('.ai-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const action = this.dataset.action;
-            executeAIAction(action);
-        });
-    });
-    
-    // Toolbar toggle
-    document.getElementById('toggle-toolbar').addEventListener('click', toggleToolbar);
-    
-    // Open settings
-    document.getElementById('open-settings').addEventListener('click', openSettings);
-    
-    // Listen for messages from content script
-    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-        if (message.type === 'FIELD_STATS_UPDATE') {
-            updateFieldStats(message.data);
-        }
-    });
+    await updateStatus();
+    await loadSettings();
+    setupEventListeners();
 });
 
-async function updateFieldStats(data) {
-    if (data) {
-        document.getElementById('field-status').textContent = data.hasField ? 'Text field active' : 'No text field';
-        document.getElementById('char-count').textContent = data.charCount || 0;
-        document.getElementById('word-count').textContent = data.wordCount || 0;
-    } else {
-        // Request current stats
-        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-        if (tab.id) {
-            chrome.tabs.sendMessage(tab.id, { type: 'GET_FIELD_STATS' });
-        }
-    }
-}
-
-async function saveToken() {
-    const token = document.getElementById('hf-token').value.trim();
-    if (!token) {
-        showStatus('Please enter a token', 'error');
-        return;
-    }
-    
+async function updateStatus() {
     try {
-        await chrome.storage.sync.set({ hf_token: token });
-        showStatus('✓ Token saved successfully', 'success');
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        const response = await chrome.tabs.sendMessage(tab.id, { action: 'getTextStats' });
         
-        // Notify content script
-        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-        if (tab.id) {
-            chrome.tabs.sendMessage(tab.id, { 
-                type: 'TOKEN_UPDATED', 
-                token: token 
-            });
+        if (response && response.hasTextField) {
+            document.getElementById('field-status').textContent = 'Text field detected ✓';
+            document.getElementById('word-count').textContent = response.words;
+            document.getElementById('char-count').textContent = response.chars;
+        } else {
+            document.getElementById('field-status').textContent = 'No active text field';
+            document.getElementById('word-count').textContent = '0';
+            document.getElementById('char-count').textContent = '0';
         }
     } catch (error) {
-        showStatus('Error saving token: ' + error.message, 'error');
+        document.getElementById('field-status').textContent = 'Refresh page to activate';
     }
 }
 
-function showStatus(message, type) {
-    const statusEl = document.getElementById('token-status');
-    statusEl.textContent = message;
-    statusEl.className = 'status ' + type;
+async function loadSettings() {
+    const settings = await chrome.storage.sync.get([
+        'hf_token', 'autoShowToolbar', 'aiModel', 'defaultTab'
+    ]);
     
-    setTimeout(() => {
-        statusEl.className = 'status';
-    }, 3000);
+    document.getElementById('hf-token').value = settings.hf_token || '';
+    document.getElementById('ai-model').value = settings.aiModel || 'facebook/bart-large-cnn';
+    document.getElementById('default-tab').value = settings.defaultTab || 'quick';
+    document.getElementById('auto-show-toolbar').checked = settings.autoShowToolbar !== false;
 }
 
-async function executeTextAction(action) {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab.id) return;
+function setupEventListeners() {
+    // Quick actions
+    document.getElementById('toggle-toolbar').addEventListener('click', toggleToolbar);
+    document.getElementById('analyze-text').addEventListener('click', analyzeText);
+    document.getElementById('format-json').addEventListener('click', formatJSON);
+    document.getElementById('insert-emoji').addEventListener('click', insertEmoji);
+    document.getElementById('open-toolbar').addEventListener('click', openToolbar);
     
-    try {
-        await chrome.tabs.sendMessage(tab.id, { 
-            type: 'EXECUTE_TEXT_ACTION', 
-            action: action 
+    // Settings
+    document.getElementById('save-token').addEventListener('click', saveSettings);
+    document.getElementById('test-token').addEventListener('click', testToken);
+    
+    document.getElementById('hf-token').addEventListener('input', saveSettings);
+    document.getElementById('ai-model').addEventListener('change', saveSettings);
+    document.getElementById('default-tab').addEventListener('change', saveSettings);
+    document.getElementById('auto-show-toolbar').addEventListener('change', saveSettings);
+    
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(`${tabId}-tab`).classList.add('active');
         });
-        window.close(); // Close popup after action
-    } catch (error) {
-        alert('Please refresh the page and try again');
-    }
-}
-
-async function executeAIAction(action) {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab.id) return;
-    
-    // Check if token exists
-    const result = await chrome.storage.sync.get(['hf_token']);
-    if (!result.hf_token) {
-        alert('Please enter your Hugging Face token in Settings first');
-        document.getElementById('hf-token').focus();
-        return;
-    }
-    
-    try {
-        await chrome.tabs.sendMessage(tab.id, { 
-            type: 'EXECUTE_AI_ACTION', 
-            action: action 
-        });
-        window.close(); // Close popup after action
-    } catch (error) {
-        alert('Please refresh the page and try again');
-    }
-}
-
-function toggleToolbar() {
-    chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
-        if (tabs[0].id) {
-            chrome.tabs.sendMessage(tabs[0].id, { type: 'TOGGLE_TOOLBAR' });
-            window.close();
-        }
     });
 }
 
-function openSettings() {
-    chrome.runtime.openOptionsPage();
+async function toggleToolbar() {
+    try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        await chrome.tabs.sendMessage(tab.id, { action: 'toggleToolbar' });
+        showNotification('Toolbar toggled');
+    } catch (error) {
+        showNotification('Go to a webpage with text fields first');
+    }
+}
+
+async function analyzeText() {
+    showNotification('Open toolbar and click "Analyze" tab');
+}
+
+async function formatJSON() {
+    try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        await chrome.tabs.sendMessage(tab.id, { action: 'formatJSON' });
+    } catch (error) {
+        showNotification('Select text first');
+    }
+}
+
+async function insertEmoji() {
+    showNotification('Open toolbar and click emoji in format tab');
+}
+
+async function openToolbar() {
+    try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        await chrome.tabs.sendMessage(tab.id, { action: 'openToolbar' });
+    } catch (error) {
+        showNotification('Click a text field first');
+    }
+}
+
+async function saveSettings() {
+    const settings = {
+        hf_token: document.getElementById('hf-token').value.trim(),
+        aiModel: document.getElementById('ai-model').value,
+        defaultTab: document.getElementById('default-tab').value,
+        autoShowToolbar: document.getElementById('auto-show-toolbar').checked
+    };
+    
+    await chrome.storage.sync.set(settings);
+    showNotification('Settings saved!');
+}
+
+async function testToken() {
+    const token = document.getElementById('hf-token').value.trim();
+    if (!token) {
+        showNotification('Enter token first', true);
+        return;
+    }
+    
+    showNotification('Testing token...');
+    
+    try {
+        const response = await fetch('https://api-inference.huggingface.co/models/facebook/bart-large-cnn', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ inputs: 'test' })
+        });
+        
+        if (response.status === 200 || response.status === 503) {
+            showNotification('✅ Token is valid!');
+        } else if (response.status === 401) {
+            showNotification('❌ Invalid token', true);
+        } else {
+            showNotification('Token test completed');
+        }
+    } catch (error) {
+        showNotification('Network error', true);
+    }
+}
+
+function showNotification(message, isError = false) {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    notification.style.cssText = `
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: ${isError ? '#ef4444' : '#10b981'};
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        z-index: 10000;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
 }
