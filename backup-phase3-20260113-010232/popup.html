@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>TextCraft Pro</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 TextCraft Pro</h1>
+            <p class="subtitle">AI Writing Assistant</p>
+        </header>
+        
+        <div class="status-box">
+            <div class="status-item">
+                <span class="status-label">Active Field:</span>
+                <span id="field-status" class="status-value">No text field detected</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Characters:</span>
+                <span id="char-count" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Words:</span>
+                <span id="word-count" class="status-value">0</span>
+            </div>
+        </div>
+        
+        <section class="quick-actions">
+            <h2>⚡ Quick Actions</h2>
+            <div class="button-grid">
+                <button class="action-btn" data-action="uppercase">UPPERCASE</button>
+                <button class="action-btn" data-action="lowercase">lowercase</button>
+                <button class="action-btn" data-action="titlecase">Title Case</button>
+                <button class="action-btn" data-action="sentencecase">Sentence case</button>
+                <button class="action-btn" data-action="spongebob">sPoNgEbOb</button>
+                <button class="action-btn" data-action="invert">iNVERT cASE</button>
+                <button class="action-btn" data-action="reverse">Reverse Text</button>
+                <button class="action-btn" data-action="trim">Trim Spaces</button>
+            </div>
+        </section>
+        
+        <section class="ai-tools">
+            <h2>🤖 AI Tools</h2>
+            <div class="button-grid">
+                <button class="ai-btn" data-action="formal">🎩 Formal Tone</button>
+                <button class="ai-btn" data-action="casual">👕 Casual Tone</button>
+                <button class="ai-btn" data-action="professional">💼 Professional</button>
+                <button class="ai-btn" data-action="friendly">😊 Friendly</button>
+                <button class="ai-btn" data-action="simplify">🔤 Simplify</button>
+                <button class="ai-btn" data-action="expand">📈 Expand Text</button>
+                <button class="ai-btn" data-action="summarize">📝 Summarize</button>
+                <button class="ai-btn" data-action="grammar">✓ Fix Grammar</button>
+            </div>
+        </section>
+        
+        <section class="settings">
+            <h2>⚙️ Settings</h2>
+            <div class="setting-item">
+                <label for="hf-token">Hugging Face Token:</label>
+                <input type="password" id="hf-token" placeholder="Enter your HF token">
+                <button id="save-token" class="save-btn">Save</button>
+            </div>
+            <p class="help-text">
+                Get token from: 
+                <a href="https://huggingface.co/settings/tokens" target="_blank">
+                    https://huggingface.co/settings/tokens
+                </a>
+            </p>
+            <div id="token-status" class="status"></div>
+        </section>
+        
+        <footer>
+            <button id="toggle-toolbar" class="footer-btn">🎨 Show/Hide Toolbar</button>
+            <button id="open-settings" class="footer-btn">⚙️ Settings</button>
+        </footer>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

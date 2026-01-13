@@ -1,0 +1,26 @@
+/* TextCraft Pro - Simple Styles */
+
+.textcraft-toolbar {
+    position: fixed !important;
+    z-index: 1000000 !important;
+    font-family: Arial, sans-serif !important;
+}
+
+/* Prevent interference */
+.textcraft-toolbar * {
+    box-sizing: border-box !important;
+    line-height: normal !important;
+}
+
+/* Ensure visibility on all sites */
+.textcraft-toolbar {
+    background: white !important;
+    border: 2px solid #4F46E5 !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+}
+
+/* Gmail specific */
+.gmail-container .textcraft-toolbar,
+[aria-label="Message Body"] ~ .textcraft-toolbar {
+    z-index: 999999 !important;
+}

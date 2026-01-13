@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>TextCraft Pro Tutorial</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #334155;
+        }
+        
+        h1, h2, h3 {
+            color: #4F46E5;
+        }
+        
+        .step {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #4F46E5;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #4F46E5;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .screenshot {
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .shortcut {
+            background: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            border: 1px solid #d1d5db;
+            margin: 0 2px;
+        }
+        
+        .btn {
+            background: #4F46E5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background: #4338CA;
+        }
+    </style>
+</head>
+<body>
+    <h1>📚 TextCraft Pro Tutorial</h1>
+    <p>Learn how to use all the AI writing features in TextCraft Pro.</p>
+    
+    <div class="step">
+        <h2><span class="step-number">1</span> Get Your API Token</h2>
+        <p>To use AI features, you need a free Hugging Face API token:</p>
+        <ol>
+            <li>Go to <a href="https://huggingface.co/settings/tokens" target="_blank">Hugging Face Settings</a></li>
+            <li>Sign in or create a free account</li>
+            <li>Click "New token"</li>
+            <li>Name it "TextCraft Pro"</li>
+            <li>Copy the token (starts with <code>hf_</code>)</li>
+            <li>Paste it in the Settings page</li>
+        </ol>
+        <a href="#" class="btn" id="open-settings">⚙️ Open Settings</a>
+    </div>
+    
+    <div class="step">
+        <h2><span class="step-number">2</span> Activate the Toolbar</h2>
+        <p>The AI toolbar appears automatically when you click any text field:</p>
+        <ul>
+            <li>Go to Gmail, Twitter, Google Docs, or any website</li>
+            <li>Click inside a text field or textarea</li>
+            <li>Floating toolbar appears above the field</li>
+            <li>Drag the toolbar by the top handle to move it</li>
+            <li>Click <span class="shortcut">× Close</span> to hide it</li>
+        </ul>
+        <p><strong>Keyboard shortcuts:</strong></p>
+        <ul>
+            <li><span class="shortcut">Ctrl + Space</span> - Show/hide toolbar</li>
+            <li><span class="shortcut">Escape</span> - Hide toolbar</li>
+        </ul>
+    </div>
+    
+    <div class="step">
+        <h2><span class="step-number">3</span> AI Writing Features</h2>
+        <p>TextCraft Pro includes 8 AI-powered writing tools:</p>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>🎭 Tone Adjustment</h4>
+                <p>Transform text to different tones: formal, casual, professional, friendly.</p>
+            </div>
+            <div class="feature-card">
+                <h4>✨ Smart Autocomplete</h4>
+                <p>Intelligent text predictions based on context and writing patterns.</p>
+            </div>
+            <div class="feature-card">
+                <h4>✓ Grammar Improvements</h4>
+                <p>Real-time corrections for grammar, punctuation, and style issues.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🧠 Text Simplification</h4>
+                <p>"Explain like I'm 5" mode - simplify complex text for any audience.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="step">
+        <h2><span class="step-number">4</span> Quick Text Actions</h2>
+        <p>Instant text transformations that work offline:</p>
+        <ul>
+            <li><strong>UPPERCASE</strong> - Convert text to all caps</li>
+            <li><strong>lowercase</strong> - Convert text to all lowercase</li>
+            <li><strong>Title Case</strong> - Capitalize first letter of each word</li>
+            <li><strong>Trim Spaces</strong> - Remove extra whitespace</li>
+        </ul>
+    </div>
+    
+    <div class="step">
+        <h2><span class="step-number">5</span> Supported Websites</h2>
+        <p>TextCraft Pro works on virtually ANY website with text fields:</p>
+        <ul>
+            <li>✅ Gmail, Outlook, Yahoo Mail</li>
+            <li>✅ Twitter, Facebook, LinkedIn</li>
+            <li>✅ Google Docs, Microsoft Word Online</li>
+            <li>✅ Slack, Discord, Microsoft Teams</li>
+            <li>✅ WordPress, Medium, Notion</li>
+            <li>✅ Any website with textareas or contenteditable fields</li>
+        </ul>
+    </div>
+    
+    <div class="step">
+        <h2><span class="step-number">6</span> Troubleshooting</h2>
+        <p><strong>Toolbar not appearing?</strong></p>
+        <ul>
+            <li>Refresh the page</li>
+            <li>Click inside a text field</li>
+            <li>Check if the extension is enabled (chrome://extensions/)</li>
+            <li>Try on a different website</li>
+        </ul>
+        
+        <p><strong>AI features not working?</strong></p>
+        <ul>
+            <li>Check your Hugging Face token in Settings</li>
+            <li>Make sure token starts with <code>hf_</code></li>
+            <li>Click "Test Connection" in Settings</li>
+            <li>Check your internet connection</li>
+        </ul>
+    </div>
+    
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="#" class="btn" id="start-using">🚀 Start Using TextCraft Pro</a>
+        <a href="#" class="btn" id="back-to-extension">← Back to Extension</a>
+    </div>
+    
+    <script>
+        document.getElementById('open-settings').addEventListener('click', function(e) {
+            e.preventDefault();
+            chrome.runtime.openOptionsPage();
+            window.close();
+        });
+        
+        document.getElementById('start-using').addEventListener('click', function(e) {
+            e.preventDefault();
+            chrome.tabs.create({url: 'https://mail.google.com'});
+            window.close();
+        });
+        
+        document.getElementById('back-to-extension').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.close();
+        });
+    </script>
+</body>
+</html>

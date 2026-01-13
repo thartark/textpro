@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            width: 300px;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+        }
+        
+        .container {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            color: #4F46E5;
+            margin-top: 0;
+            text-align: center;
+        }
+        
+        .status {
+            background: #f0f2ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #4F46E5;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #4F46E5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #4338CA;
+            transform: translateY(-1px);
+        }
+        
+        .btn-success {
+            background: #10B981;
+        }
+        
+        .btn-success:hover {
+            background: #059669;
+        }
+        
+        .info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>✨ TextCraft Pro</h2>
+        
+        <div class="status" id="status">
+            Ready to assist! Click any text field.
+        </div>
+        
+        <button class="btn" id="settingsBtn">⚙️ Open Settings</button>
+        <button class="btn" id="testBtn">🔧 Test Toolbar</button>
+        <button class="btn btn-success" id="tutorialBtn">📚 Quick Guide</button>
+        
+        <div class="info">
+            <strong>💡 Quick Tips:</strong><br>
+            • Click any text field to show toolbar<br>
+            • Drag toolbar by the colored header<br>
+            • Use Ctrl+Space to toggle<br>
+            • Add Hugging Face token for AI features
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

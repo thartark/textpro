@@ -1,0 +1,278 @@
+/* TextCraft Pro - Floating Toolbar Styles */
+.textcraft-toolbar {
+    position: fixed !important;
+    z-index: 2147483647 !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif !important;
+    max-width: 400px !important;
+}
+
+.textcraft-toolbar * {
+    font-family: inherit !important;
+    box-sizing: border-box !important;
+}
+
+.textcraft-container {
+    position: absolute !important;
+    background: white !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), 
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+                0 20px 60px rgba(79, 70, 229, 0.15) !important;
+    padding: 12px !important;
+    backdrop-filter: blur(10px) !important;
+    animation: toolbarFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    min-width: 300px !important;
+}
+
+@keyframes toolbarFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.textcraft-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 2px solid #f0f0f0 !important;
+}
+
+.textcraft-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #4F46E5 !important;
+    margin: 0 !important;
+}
+
+.textcraft-drag {
+    cursor: move !important;
+    padding: 4px 12px !important;
+    border-radius: 6px !important;
+    background: #f8fafc !important;
+    color: #64748b !important;
+    font-size: 12px !important;
+    user-select: none !important;
+}
+
+.textcraft-close {
+    background: none !important;
+    border: none !important;
+    color: #94a3b8 !important;
+    cursor: pointer !important;
+    padding: 4px !important;
+    border-radius: 4px !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+}
+
+.textcraft-close:hover {
+    color: #475569 !important;
+    background: #f1f5f9 !important;
+}
+
+.textcraft-tabs {
+    display: flex !important;
+    gap: 4px !important;
+    margin-bottom: 12px !important;
+    border-bottom: 2px solid #f0f0f0 !important;
+    padding-bottom: 8px !important;
+}
+
+.textcraft-tab {
+    padding: 6px 12px !important;
+    border: none !important;
+    background: none !important;
+    color: #64748b !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease !important;
+}
+
+.textcraft-tab:hover {
+    color: #4F46E5 !important;
+    background: #f8fafc !important;
+}
+
+.textcraft-tab.active {
+    color: #4F46E5 !important;
+    background: #f0f9ff !important;
+    font-weight: 600 !important;
+}
+
+.textcraft-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+.textcraft-btn {
+    padding: 8px 12px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    text-align: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-height: 36px !important;
+}
+
+.textcraft-btn:hover {
+    transform: translateY(-1px) !important;
+}
+
+.textcraft-btn-primary {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
+    color: white !important;
+}
+
+.textcraft-btn-primary:hover {
+    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%) !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+}
+
+.textcraft-btn-secondary {
+    background: #f8fafc !important;
+    color: #334155 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.textcraft-btn-secondary:hover {
+    background: #e2e8f0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.textcraft-btn-small {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    min-height: 32px !important;
+}
+
+.textcraft-stats {
+    background: #f8fafc !important;
+    border-radius: 8px !important;
+    padding: 10px !important;
+    margin-bottom: 12px !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.stat-item {
+    text-align: center !important;
+}
+
+.stat-label {
+    font-size: 11px !important;
+    color: #64748b !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    margin-bottom: 2px !important;
+}
+
+.stat-value {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #334155 !important;
+}
+
+.textcraft-footer {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #f0f0f0 !important;
+}
+
+.textcraft-loading {
+    display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 8px !important;
+    background: #f0f9ff !important;
+    border-radius: 8px !important;
+    margin-bottom: 12px !important;
+    color: #0369a1 !important;
+    font-size: 13px !important;
+}
+
+.textcraft-loading.active {
+    display: flex !important;
+}
+
+.textcraft-notification {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    background: #10b981 !important;
+    color: white !important;
+    padding: 12px 16px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3) !important;
+    z-index: 2147483647 !important;
+    animation: notificationSlideIn 0.3s ease !important;
+    max-width: 300px !important;
+}
+
+@keyframes notificationSlideIn {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Tooltip */
+.textcraft-tooltip {
+    position: absolute !important;
+    background: #1e293b !important;
+    color: white !important;
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    z-index: 2147483647 !important;
+    pointer-events: none !important;
+    opacity: 0;
+    transition: opacity 0.2s ease !important;
+}
+
+.textcraft-tooltip.show {
+    opacity: 1 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .textcraft-container {
+        min-width: 280px !important;
+    }
+    
+    .textcraft-grid {
+        grid-template-columns: 1fr !important;
+    }
+}

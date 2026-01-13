@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "TextCraft Pro",
+  "version": "1.0.1",
+  "description": "AI writing tools for any text field",
+  
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TextCraft Pro"
+  },
+  
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  }
+}
