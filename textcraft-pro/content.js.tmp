@@ -1,0 +1,33 @@
+// TextCraft Pro - Main Content Script
+// Version 1.0.1 - Fixed Gmail visibility & AI options sync
+
+class TextCraftPro {
+    constructor() {
+        this.toolbar = null;
+        this.currentField = null;
+        this.isVisible = false;
+        this.position = { x: 100, y: 100 };
+        this.isDragging = false;
+        this.dragOffset = { x: 0, y: 0 };
+        this.initialized = false;
+        
+        // AI Actions available (matches popup)
+        this.aiActions = [
+            { id: 'formal', label: '🎩 Formal', icon: '🎩', description: 'Make text formal and professional' },
+            { id: 'casual', label: '👕 Casual', icon: '👕', description: 'Make text casual and friendly' },
+            { id: 'professional', label: '💼 Professional', icon: '💼', description: 'Professional business tone' },
+            { id: 'friendly', label: '😊 Friendly', icon: '😊', description: 'Warm and approachable tone' },
+            { id: 'simplify', label: '🔤 Simplify', icon: '🔤', description: 'Simplify complex text' },
+            { id: 'expand', label: '📈 Expand', icon: '📈', description: 'Expand with more details' },
+            { id: 'summarize', label: '📝 Summarize', icon: '📝', description: 'Create concise summary' },
+            { id: 'grammar', label: '✓ Grammar', icon: '✓', description: 'Fix grammar and spelling' }
+        ];
+        
+        // Load saved position
+        this.loadSettings();
+        
+        // Initialize
+        this.init();
+    }
+    
+    // ... [rest of the constructor and other methods remain the same until createToolbar] ...
