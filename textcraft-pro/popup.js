@@ -14,7 +14,7 @@ async function updateStatus() {
             document.getElementById('word-count').textContent = response.words;
             document.getElementById('char-count').textContent = response.chars;
         } else {
-            document.getElementById('field-status').textContent = 'No active text field';
+            document.getElementById('field-status').textContent = 'Click a text field on page';
             document.getElementById('word-count').textContent = '0';
             document.getElementById('char-count').textContent = '0';
         }
@@ -25,22 +25,19 @@ async function updateStatus() {
 
 async function loadSettings() {
     const settings = await chrome.storage.sync.get([
-        'hf_token', 'autoShowToolbar', 'aiModel', 'defaultTab'
+        'hf_token', 'autoShowToolbar', 'aiModel'
     ]);
     
     document.getElementById('hf-token').value = settings.hf_token || '';
     document.getElementById('ai-model').value = settings.aiModel || 'facebook/bart-large-cnn';
-    document.getElementById('default-tab').value = settings.defaultTab || 'quick';
     document.getElementById('auto-show-toolbar').checked = settings.autoShowToolbar !== false;
 }
 
 function setupEventListeners() {
-    // Quick actions
+    // Toolbar control
     document.getElementById('toggle-toolbar').addEventListener('click', toggleToolbar);
-    document.getElementById('analyze-text').addEventListener('click', analyzeText);
-    document.getElementById('format-json').addEventListener('click', formatJSON);
-    document.getElementById('insert-emoji').addEventListener('click', insertEmoji);
-    document.getElementById('open-toolbar').addEventListener('click', openToolbar);
+    document.getElementById('show-toolbar').addEventListener('click', showToolbar);
+    document.getElementById('hide-toolbar').addEventListener('click', hideToolbar);
     
     // Settings
     document.getElementById('save-token').addEventListener('click', saveSettings);
@@ -48,19 +45,7 @@ function setupEventListeners() {
     
     document.getElementById('hf-token').addEventListener('input', saveSettings);
     document.getElementById('ai-model').addEventListener('change', saveSettings);
-    document.getElementById('default-tab').addEventListener('change', saveSettings);
     document.getElementById('auto-show-toolbar').addEventListener('change', saveSettings);
-    
-    // Tab switching
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const tabId = btn.dataset.tab;
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById(`${tabId}-tab`).classList.add('active');
-        });
-    });
 }
 
 async function toggleToolbar() {
@@ -68,34 +53,29 @@ async function toggleToolbar() {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
         await chrome.tabs.sendMessage(tab.id, { action: 'toggleToolbar' });
         showNotification('Toolbar toggled');
+        setTimeout(updateStatus, 500);
     } catch (error) {
-        showNotification('Go to a webpage with text fields first');
+        showNotification('Go to a webpage first', true);
     }
 }
 
-async function analyzeText() {
-    showNotification('Open toolbar and click "Analyze" tab');
-}
-
-async function formatJSON() {
-    try {
-        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-        await chrome.tabs.sendMessage(tab.id, { action: 'formatJSON' });
-    } catch (error) {
-        showNotification('Select text first');
-    }
-}
-
-async function insertEmoji() {
-    showNotification('Open toolbar and click emoji in format tab');
-}
-
-async function openToolbar() {
+async function showToolbar() {
     try {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
         await chrome.tabs.sendMessage(tab.id, { action: 'openToolbar' });
+        showNotification('Toolbar shown');
     } catch (error) {
-        showNotification('Click a text field first');
+        showNotification('Refresh the page first', true);
+    }
+}
+
+async function hideToolbar() {
+    try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        await chrome.tabs.sendMessage(tab.id, { action: 'toggleToolbar' });
+        showNotification('Toolbar hidden');
+    } catch (error) {
+        showNotification('Toolbar not active', true);
     }
 }
 
@@ -103,7 +83,6 @@ async function saveSettings() {
     const settings = {
         hf_token: document.getElementById('hf-token').value.trim(),
         aiModel: document.getElementById('ai-model').value,
-        defaultTab: document.getElementById('default-tab').value,
         autoShowToolbar: document.getElementById('auto-show-toolbar').checked
     };
     

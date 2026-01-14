@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TextCraft Pro Tone Fix Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        .test-area { 
+            width: 100%; 
+            height: 150px; 
+            padding: 10px; 
+            border: 2px solid #007bff;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .contenteditable {
+            background: #f8f9fa;
+            border: 2px solid #28a745;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover { background: #0056b3; }
+        .tone-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            background: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <h1>TextCraft Pro Tone Fix Test</h1>
+    <p>Test the tone transformation fix with different editor types:</p>
+    
+    <h3>Standard Textarea (like most forms)</h3>
+    <textarea id="standard-textarea" class="test-area">
+This is a test message that should be transformed. Try clicking a tone button below.
+    </textarea>
+    
+    <h3>ContentEditable Div (like Gmail)</h3>
+    <div id="gmail-simulator" class="test-area contenteditable" contenteditable="true">
+This simulates Gmail's editor. Type here and test tone transformations.
+    </div>
+    
+    <h3>Tone Transformations</h3>
+    <div class="tone-buttons">
+        <button data-tone="formal">Formal</button>
+        <button data-tone="casual">Casual</button>
+        <button data-tone="friendly">Friendly</button>
+        <button data-tone="professional">Professional</button>
+        <button data-tone="humorous">Humorous</button>
+        <button data-tone="empathetic">Empathetic</button>
+        <button data-tone="persuasive">Persuasive</button>
+    </div>
+    
+    <div class="result">
+        <h4>Test Result:</h4>
+        <p id="test-output">Click a tone button to see the transformation...</p>
+    </div>
+    
+    <script src="gmail-tone-fix.js"></script>
+    <script src="ai-tone-fix.js"></script>
+    <script>
+        // Initialize the tone applicator
+        if (typeof EnhancedToneApplicator !== 'undefined') {
+            window.applicator = new EnhancedToneApplicator();
+            console.log('Tone applicator initialized');
+        }
+        
+        // Set up test buttons
+        document.querySelectorAll('[data-tone]').forEach(button => {
+            button.addEventListener('click', async () => {
+                const tone = button.getAttribute('data-tone');
+                const textarea = document.getElementById('standard-textarea');
+                const contenteditable = document.getElementById('gmail-simulator');
+                
+                // Test with textarea
+                textarea.focus();
+                const textareaText = textarea.value;
+                const textareaResult = await testToneApplication(textarea, tone, textareaText);
+                
+                // Test with contenteditable
+                contenteditable.focus();
+                const editableText = contenteditable.textContent;
+                const editableResult = await testToneApplication(contenteditable, tone, editableText);
+                
+                // Show results
+                const output = document.getElementById('test-output');
+                output.innerHTML = `
+                    <strong>${tone.toUpperCase()} Tone Test:</strong><br>
+                    <strong>Textarea:</strong> ${textareaResult ? '✓ Success' : '✗ Failed'}<br>
+                    <strong>ContentEditable:</strong> ${editableResult ? '✓ Success' : '✗ Failed'}<br>
+                    <br>
+                    <strong>Original (Textarea):</strong> ${textareaText.substring(0, 50)}...<br>
+                    <strong>Original (ContentEditable):</strong> ${editableText.substring(0, 50)}...
+                `;
+                
+                button.style.background = '#28a745';
+                setTimeout(() => {
+                    button.style.background = '#007bff';
+                }, 1000);
+            });
+        });
+        
+        async function testToneApplication(element, tone, originalText) {
+            if (!window.applicator) return false;
+            
+            try {
+                // Apply a simple transformation
+                const transformed = window.applicator.simpleToneTransform(originalText, tone);
+                
+                // Try to apply to editor
+                const applied = await window.applicator.applyToEditor(element, transformed, originalText);
+                
+                return applied;
+            } catch (error) {
+                console.error('Test failed:', error);
+                return false;
+            }
+        }
+        
+        // Also test the extract text function
+        console.log('Testing text extraction...');
+        const textarea = document.getElementById('standard-textarea');
+        const editable = document.getElementById('gmail-simulator');
+        
+        if (window.applicator) {
+            const textareaText = window.applicator.extractText(textarea);
+            const editableText = window.applicator.extractText(editable);
+            
+            console.log('Textarea text:', textareaText.substring(0, 50));
+            console.log('ContentEditable text:', editableText.substring(0, 50));
+        }
+    </script>
+</body>
+</html>
